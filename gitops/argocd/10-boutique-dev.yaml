@@ -10,7 +10,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/rathar1/azureaks.git
+    repoURL: https://github.com/ankita-test-1/azureaks.git
     targetRevision: main
     path: charts/boutique
     helm:
