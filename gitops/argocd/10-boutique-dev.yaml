@@ -15,7 +15,7 @@ spec:
     path: charts/boutique
     helm:
       valueFiles:
-        - values-dev.yaml
+        - values-dev-blue.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: boutique
