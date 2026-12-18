@@ -29,21 +29,27 @@ services:
   - name: gateway
     port: 3001
     replicas: 1
+    portEnv: GATEWAY_PORT
   - name: auth
     port: 3002
     replicas: 1
+    dbKey: AUTH_DB_URL
   - name: product-service
     port: 3003
     replicas: 1
+    dbKey: PRODUCTS_DB_URL
   - name: order-service
     port: 3004
     replicas: 1
+    dbKey: ORDERS_DB_URL
   - name: orders
     port: 3005
     replicas: 1
+    dbKey: ORDERS_DB_URL
   - name: user-service
     port: 3006
     replicas: 1
+    dbKey: USERS_DB_URL
   - name: frontend
     port: 3000
     replicas: 1
