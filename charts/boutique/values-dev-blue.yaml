@@ -1,5 +1,5 @@
 imageRegistry: aksregistryshopping.azurecr.io
-imageTag: "8bcc7d41ad98cecaaafab20dae5560fa5d125fcc"
+imageTag: "7c32d23e575be0636df9526cf5a87e88a6bbf327"
 color: blue
 traffic:
   blue: 100
