@@ -34,6 +34,27 @@ spec:
               value: {{ $.Values.locale | quote }}
             - name: COLOR
               value: {{ $.Values.color | quote }}
+                       - name: {{ $svc.portEnv | default "PORT" }}
+              value: {{ $svc.port | int | quote }}
+            {{- if $svc.dbKey }}
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: boutique-secrets
+                  key: {{ $svc.dbKey }}
+            {{- end }}
+            {{- if eq $svc.name "gateway" }}
+            - name: AUTH_SERVICE_URL
+              value: "http://auth-{{ $.Values.color }}:3002"
+            - name: PRODUCTS_SERVICE_URL
+              value: "http://product-service-{{ $.Values.color }}:3003"
+            - name: ORDER_SERVICE_URL
+              value: "http://order-service-{{ $.Values.color }}:3004"
+            - name: ORDERS_SERVICE_URL
+              value: "http://orders-{{ $.Values.color }}:3005"
+            - name: USERS_SERVICE_URL
+              value: "http://user-service-{{ $.Values.color }}:3006"
+            {{- end }}
           resources:
             {{- toYaml $.Values.resources | nindent 12 }}
           readinessProbe:
