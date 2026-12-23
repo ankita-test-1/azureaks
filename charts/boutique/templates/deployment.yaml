@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
         - name: {{ $svc.name }}
-          image: "{{ $.Values.imageRegistry }}/{{ $svc.name }}:{{ $.Values.imageTag }}"
+          image: "{{ $.Values.imageRegistry }}/{{ $svc.name }}:{{ index ($.Values.imageTags | default dict) $svc.name | default $.Values.imageTag }}"
           ports:
             - containerPort: {{ $svc.port }}
               name: http
