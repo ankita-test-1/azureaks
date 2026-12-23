@@ -5,3 +5,5 @@ traffic:
   blue: 100
   green: 0
 replicaCount: 1
+imageTags:
+  frontend: "web-api"
