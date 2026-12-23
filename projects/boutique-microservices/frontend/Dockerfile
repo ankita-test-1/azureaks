@@ -10,6 +10,8 @@ RUN npm install --production=false
 # Copy source code
 COPY . .
 
+ENV REACT_APP_API_URL=/api
+
 # Build the app
 RUN npm run build
 
